@@ -40,7 +40,7 @@ export function definirToken(token: string | null) {
 type Query = Record<string, string | number | boolean | undefined | null>
 
 function montarUrl(caminho: string, query?: Query) {
-  const url = new URL(API_URL + caminho)
+  const url = new URL(API_URL + caminho, window.location.origin)
   for (const [chave, valor] of Object.entries(query ?? {})) {
     if (valor !== undefined && valor !== null && valor !== '') url.searchParams.set(chave, String(valor))
   }
