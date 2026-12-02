@@ -55,6 +55,11 @@ export interface TermoConsentimento extends Termo {
   texto: string[]
 }
 
+/** RN15: termo de responsabilidade e sigilo aceito pela equipe e pelos administradores no primeiro acesso. */
+export interface TermoResponsabilidade extends Termo {
+  texto: string[]
+}
+
 export interface Paginado<T> {
   itens: T[]
   total: number

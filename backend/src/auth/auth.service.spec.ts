@@ -169,7 +169,7 @@ describe('AuthService.definirSenhaPrimeiroAcesso', () => {
     novaSenha: 'NovaSenha9',
     confirmacaoSenha: 'NovaSenha9',
     aceiteTermo: true,
-    versaoTermo: '1.0',
+    versaoTermo: '2.0',
     ...alteracao,
   });
 
@@ -212,7 +212,7 @@ describe('AuthService.definirSenhaPrimeiroAcesso', () => {
       senhaProvisoria: false,
       senhaProvisoriaExpiraEm: null,
       versaoSessao: { increment: 1 },
-      consentimentos: { create: { versaoTermo: '1.0', ipOrigem: '10.0.0.1' } },
+      consentimentos: { create: { versaoTermo: '2.0', ipOrigem: '10.0.0.1' } },
     });
     expect(data.senhaHash).toMatch(/^\$argon2id\$/);
     expect(r.primeiroAcesso).toBe(false);

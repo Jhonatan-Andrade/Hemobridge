@@ -339,7 +339,7 @@ const GRUPOS = [
       {
         metodo: 'GET', caminho: '/api/auth/primeiro-acesso/termo', resumo: 'Termo de responsabilidade e sigilo vigente',
         acesso: { ...perfis('EQUIPE', 'ADMIN_PLATAFORMA'), primeiroAcesso: true }, status: 200,
-        exRes: { versao: '1.0', finalidade: 'Termo de responsabilidade e sigilo sobre os dados de pacientes acessados na plataforma' },
+        exRes: { versao: '2.0', finalidade: 'Termo de responsabilidade e sigilo sobre os dados de pacientes acessados na plataforma', texto: ['Sua conta no Hemobridge é pessoal e intransferível. …', '…'] },
       },
       {
         metodo: 'POST', caminho: '/api/auth/primeiro-acesso', resumo: 'Definir a senha no primeiro acesso',

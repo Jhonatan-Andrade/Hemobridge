@@ -2,7 +2,7 @@ import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { PrimeiroAcessoDto } from './primeiro-acesso.dto.js';
 
-const valido = { novaSenha: 'NovaSenha9', confirmacaoSenha: 'NovaSenha9', aceiteTermo: true, versaoTermo: '1.0' };
+const valido = { novaSenha: 'NovaSenha9', confirmacaoSenha: 'NovaSenha9', aceiteTermo: true, versaoTermo: '2.0' };
 
 async function camposComErro(alteracao: Record<string, unknown>) {
   const erros = await validate(plainToInstance(PrimeiroAcessoDto, { ...valido, ...alteracao }));

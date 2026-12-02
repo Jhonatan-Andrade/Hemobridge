@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { mensagemDeErro } from '../../api/client'
-import type { Termo } from '../../api/types'
+import type { TermoResponsabilidade } from '../../api/types'
 import { PageTitle } from '../../components/layout/AppShell'
 import { Button, Consent, Loading, Message, TextField } from '../../components/ui'
 import { erroConfirmacao, erroSenha, temErros, type Erros } from '../../lib/validacao'
@@ -16,7 +16,7 @@ type Campos = { novaSenha: string; confirmacaoSenha: string; aceiteTermo: boolea
 export function PrimeiroAcessoPage() {
   const { aplicarSessao, sair } = useAuth()
   const navigate = useNavigate()
-  const [termo, setTermo] = useState<Termo | null>(null)
+  const [termo, setTermo] = useState<TermoResponsabilidade | null>(null)
   const [erroTermo, setErroTermo] = useState<string[]>([])
   const [c, setC] = useState<Campos>({ novaSenha: '', confirmacaoSenha: '', aceiteTermo: false })
   const [erros, setErros] = useState<Erros<Campos>>({})
@@ -73,9 +73,16 @@ export function PrimeiroAcessoPage() {
           )}
           <TextField label="Nova senha" hint="8–128 caracteres; maiúscula, minúscula e número" type="password" autoComplete="new-password" value={c.novaSenha} onChange={(e) => setC({ ...c, novaSenha: e.target.value })} error={erros.novaSenha} disabled={enviando} />
           <TextField label="Confirmar nova senha" hint="Repita a senha" type="password" autoComplete="new-password" value={c.confirmacaoSenha} onChange={(e) => setC({ ...c, confirmacaoSenha: e.target.value })} error={erros.confirmacaoSenha} disabled={enviando} />
-          <Message tone="info">
-            Termo de responsabilidade e sigilo, versão {termo.versao}: {termo.finalidade}
-          </Message>
+          <section aria-labelledby="termo-titulo" className="flex flex-col gap-3 rounded-control border border-line bg-surface p-4">
+            <h2 id="termo-titulo" className="text-label font-semibold text-ink">
+              Termo de responsabilidade e sigilo
+            </h2>
+            {termo.texto.map((paragrafo) => (
+              <p key={paragrafo} className="text-small text-muted">
+                {paragrafo}
+              </p>
+            ))}
+          </section>
           <Consent checked={c.aceiteTermo} onChange={(e) => setC({ ...c, aceiteTermo: e.target.checked })} error={erros.aceiteTermo}>
             Li e aceito o termo de responsabilidade e sigilo.
           </Consent>
