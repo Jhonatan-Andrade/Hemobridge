@@ -136,7 +136,7 @@ export function CadastroPage() {
 
         <section aria-labelledby="termo-titulo" className="flex flex-col gap-3 rounded-control border border-line bg-surface p-4">
           <h2 id="termo-titulo" className="text-label font-semibold text-ink">
-            Termo de consentimento (LGPD){termo.dados && ` · versão ${termo.dados.versao}`}
+            Termo de consentimento (LGPD)
           </h2>
           {termo.carregando ? (
             <Loading texto="Carregando o termo…" />

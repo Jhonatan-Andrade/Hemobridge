@@ -1,5 +1,5 @@
 import { api } from '../api/client'
-import type { Cadastro, CadastroCriado, Sessao, Termo, TermoConsentimento, UsuarioAutenticado } from '../api/types'
+import type { Cadastro, CadastroCriado, Sessao, TermoConsentimento, TermoResponsabilidade, UsuarioAutenticado } from '../api/types'
 
 export const authService = {
   login: (email: string, senha: string) => api.post<Sessao>('/auth/login', { email, senha }),
@@ -9,7 +9,7 @@ export const authService = {
   redefinirSenha: (dados: { token: string; novaSenha: string; confirmacaoSenha: string }) =>
     api.post<{ mensagem: string }>('/auth/redefinir-senha', dados),
 
-  termoPrimeiroAcesso: () => api.get<Termo>('/auth/primeiro-acesso/termo'),
+  termoPrimeiroAcesso: () => api.get<TermoResponsabilidade>('/auth/primeiro-acesso/termo'),
   definirSenhaPrimeiroAcesso: (dados: { novaSenha: string; confirmacaoSenha: string; aceiteTermo: boolean; versaoTermo: string }) =>
     api.post<Sessao>('/auth/primeiro-acesso', dados),
 

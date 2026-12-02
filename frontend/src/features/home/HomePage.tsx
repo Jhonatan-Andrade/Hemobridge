@@ -4,6 +4,7 @@ import gotaInterior from '../../assets/home/gota-interior.svg'
 import { useLocation } from 'react-router-dom'
 import { AppShell } from '../../components/layout/AppShell'
 import { ButtonLink, Card, ErrorState, Loading, Message } from '../../components/ui'
+import { PODE_DOAR_PARA, TIPOS_SANGUINEOS } from '../../lib/formato'
 import { useAsync } from '../../lib/useAsync'
 import { hemocentrosService } from '../../services/hemocentros'
 import { rotaInicial, useAuth } from '../auth/authState'
@@ -25,21 +26,6 @@ const etapas = [
   ['Escolha o hemocentro', 'Veja de quais tipos sanguíneos cada um precisa agora.'],
   ['Agende', 'Escolha o dia e um horário com vaga.'],
   ['Doe', 'A equipe registra a doação e ativa sua conta de doador.'],
-] as const
-
-// O que é registrado em cada etapa da doação (o mesmo conteúdo do termo de consentimento).
-const dadosDaDoacao = [
-  ['Identificação', 'Nome, CPF, data de nascimento, sexo, telefone e e-mail. No dia, leve um documento oficial com foto.'],
-  ['Triagem clínica', 'Entrevista confidencial: histórico de saúde, medicamentos, vacinas, hábitos e comportamentos de risco e viagens recentes.'],
-  ['Aferições e coleta', 'Peso, pressão, pulso, temperatura e hemoglobina; depois, o volume coletado, o número da bolsa e eventuais reações.'],
-  ['Exames da amostra', 'Tipagem ABO e Rh, pesquisa de anticorpos e testes para HIV, hepatites B e C, sífilis, doença de Chagas e HTLV (e malária em regiões endêmicas).'],
-] as const
-
-const sigilo = [
-  'As informações são sigilosas e protegidas pela LGPD, usadas para a segurança de quem doa e de quem recebe.',
-  'Outro hemocentro onde você agendar vê seu histórico de doações e se você está apto, mas não a entrevista nem os resultados dos exames.',
-  'Se algum exame der alterado, o hemocentro entra em contato com você de forma reservada para orientar e encaminhar ao atendimento.',
-  'Algumas doenças são de notificação compulsória e podem ser comunicadas às autoridades de saúde, como em qualquer serviço de saúde.',
 ] as const
 
 // Figma: Web desktop / Acesso e orientações / Home pública / Inicial (43:1340) e mobile (660:7571).
@@ -161,30 +147,7 @@ export function HomePage() {
           </ol>
         </section>
 
-        <section aria-labelledby="seus-dados" className="flex flex-col gap-4">
-          <div className="flex flex-col gap-1">
-            <h2 id="seus-dados" className="text-heading font-semibold text-ink">
-              Seus dados na doação
-            </h2>
-            <p className="text-body text-muted">O que o hemocentro registra em cada etapa e como esses dados são protegidos.</p>
-          </div>
-          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {dadosDaDoacao.map(([titulo, texto]) => (
-              <li key={titulo} className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4">
-                <h3 className="text-section font-semibold text-ink">{titulo}</h3>
-                <p className="text-body text-muted">{texto}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-col gap-2 rounded-card bg-petrol-900 p-5 text-cream">
-            <h3 className="text-section font-semibold">Sigilo e uso dos dados</h3>
-            <ul className="flex list-disc flex-col gap-1.5 pl-5 text-body">
-              {sigilo.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <Compatibilidade />
 
         <section aria-labelledby="parceiros" className="flex flex-col gap-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -232,5 +195,73 @@ export function HomePage() {
         )}
       </div>
     </AppShell>
+  )
+}
+
+type Tipo = (typeof TIPOS_SANGUINEOS)[number]
+
+const recebeDe = (tipo: Tipo) => TIPOS_SANGUINEOS.filter((doador) => PODE_DOAR_PARA[doador].includes(tipo))
+const exibir = (tipo: Tipo) => tipo.replace('-', '−')
+
+function Tipos({ tipos }: { tipos: readonly Tipo[] }) {
+  return (
+    <ul className="flex flex-wrap gap-1.5">
+      {tipos.map((t) => (
+        <li key={t} className="rounded-full bg-background px-2.5 py-0.5 text-small font-semibold text-ink">
+          {exibir(t)}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+// Compatibilidade para doação de hemácias. Abaixo de `sm` a tabela vira uma lista de blocos para caber em 360px.
+function Compatibilidade() {
+  return (
+    <section aria-labelledby="compatibilidade" className="flex flex-col gap-4">
+      <div className="flex flex-col gap-1">
+        <h2 id="compatibilidade" className="text-heading font-semibold text-ink">
+          Compatibilidade sanguínea
+        </h2>
+        <p className="text-body text-muted">
+          O tipo O− pode doar para todos os tipos, e o AB+ pode receber de todos. Seu tipo é confirmado pelo hemocentro na primeira doação.
+        </p>
+      </div>
+      <div className="rounded-card bg-surface p-4 shadow-surface sm:p-2">
+        <table className="w-full border-collapse text-left">
+          <caption className="sr-only">Para quais tipos cada tipo sanguíneo pode doar e de quais pode receber</caption>
+          <thead className="hidden bg-background text-small font-semibold text-muted sm:table-header-group">
+            <tr>
+              <th scope="col" className="w-24 p-3">
+                Tipo
+              </th>
+              <th scope="col" className="p-3">
+                Pode doar para
+              </th>
+              <th scope="col" className="p-3">
+                Pode receber de
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {TIPOS_SANGUINEOS.map((tipo) => (
+              <tr key={tipo} className="flex flex-col gap-2 border-b border-line py-4 first:pt-0 last:border-0 last:pb-0 sm:table-row sm:py-0">
+                <th scope="row" className="text-section font-semibold text-brand sm:p-3 sm:align-top">
+                  {exibir(tipo)}
+                </th>
+                <td className="flex flex-col gap-1 sm:table-cell sm:p-3 sm:align-top">
+                  <span className="text-caption font-medium text-muted sm:hidden">Pode doar para</span>
+                  <Tipos tipos={PODE_DOAR_PARA[tipo]} />
+                </td>
+                <td className="flex flex-col gap-1 sm:table-cell sm:p-3 sm:align-top">
+                  <span className="text-caption font-medium text-muted sm:hidden">Pode receber de</span>
+                  <Tipos tipos={recebeDe(tipo)} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   )
 }

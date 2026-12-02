@@ -10,4 +10,10 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
   ],
+  // Em desenvolvimento, VITE_API_URL=/api é encaminhado ao backend NestJS.
+  server: {
+    proxy: {
+      '/api': 'http://localhost:3333',
+    },
+  },
 })

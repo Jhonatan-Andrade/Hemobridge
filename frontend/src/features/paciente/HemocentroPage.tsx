@@ -5,7 +5,7 @@ import type { HorarioDisponivel } from '../../api/types'
 import { NeedsTable } from '../../components/NeedsTable'
 import { PageTitle } from '../../components/layout/AppShell'
 import { Button, ButtonLink, ErrorState, Loading, Message, Panel } from '../../components/ui'
-import { formatarDataHora, formatarDiaLongo, mascaraCep, mascaraTelefone } from '../../lib/formato'
+import { PODE_DOAR_PARA, formatarDataHora, formatarDiaLongo, mascaraCep, mascaraTelefone } from '../../lib/formato'
 import { useAsync } from '../../lib/useAsync'
 import { hemocentrosService } from '../../services/hemocentros'
 import { agendamentosService, pacienteService } from '../../services/paciente'
@@ -60,6 +60,14 @@ export function HemocentroPage() {
               </dl>
             </Panel>
             <Panel className="lg:col-span-2">
+              {painel.dados?.tipoSanguineo && (
+                <Message tone="info">
+                  <p>
+                    Seu tipo é <strong>{painel.dados.tipoSanguineo.replace('-', '−')}</strong>. Você pode doar para:{' '}
+                    <strong>{PODE_DOAR_PARA[painel.dados.tipoSanguineo].map((t) => t.replace('-', '−')).join(', ')}</strong>.
+                  </p>
+                </Message>
+              )}
               <div className="flex flex-col gap-1">
                 <h2 className="text-section font-semibold text-ink">Necessidades por tipo sanguíneo</h2>
                 <p className="text-small text-muted">Última atualização: {formatarDataHora(h.ultimaAtualizacao)}</p>
