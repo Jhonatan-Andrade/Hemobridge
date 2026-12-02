@@ -3,6 +3,18 @@ import type { Afericoes, Aptidao, NivelNecessidade, PapelEquipe, ResultadoDoacao
 // Os oito tipos ABO/Rh, na ordem de exibição.
 export const TIPOS_SANGUINEOS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] as const
 
+// Doação de sangue (hemácias): para quais tipos cada doador pode doar.
+export const PODE_DOAR_PARA: Record<(typeof TIPOS_SANGUINEOS)[number], readonly (typeof TIPOS_SANGUINEOS)[number][]> = {
+  'O-': ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'],
+  'O+': ['A+', 'B+', 'AB+', 'O+'],
+  'A-': ['A+', 'A-', 'AB+', 'AB-'],
+  'A+': ['A+', 'AB+'],
+  'B-': ['B+', 'B-', 'AB+', 'AB-'],
+  'B+': ['B+', 'AB+'],
+  'AB-': ['AB+', 'AB-'],
+  'AB+': ['AB+'],
+}
+
 export const UFS = [
   'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO',
   'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI',
